@@ -127,6 +127,10 @@ $allowed = AllowedSigners::fromString(<<<TXT
 - **Verified against OpenSSH.** The test suite verifies real `ssh-keygen -Y sign` output for
   every supported algorithm, plus tampered, wrong-namespace, unauthorized, and malformed cases.
 
+## Further reading
+
+- [Checking release signatures with SSH keys](docs/release-signatures.md)
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

@@ -2,6 +2,9 @@ name: CI
 
 on: [push, pull_request]
 
+permissions:
+  contents: read
+
 jobs:
   build-test:
     runs-on: ubuntu-latest
@@ -28,6 +31,10 @@ jobs:
         env:
           FLUENT_ASSERTIONS_VERSION: ${{ (matrix.php-version == '8.4' || matrix.php-version == '8.5') && '^13' || '^12' }}
         run: composer update --with "k2gl/phpunit-fluent-assertions:$FLUENT_ASSERTIONS_VERSION" --no-progress --prefer-dist --optimize-autoloader
+
+      - name: Audit dependencies
+        if: matrix.php-version == '8.5'
+        run: composer audit --locked
 
       - name: PHPUnit
         run: vendor/bin/phpunit
